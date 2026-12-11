@@ -61,6 +61,8 @@
   .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:stretch}
   .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,6.6vw,92px);line-height:.98;letter-spacing:-.02em;margin-top:20px}
   .hero h1 em{color:var(--accent)}
+  .hero-grid{position:relative}
+  .hero-name,.label .sm{display:none}
   .hero p.lead{margin-top:32px;max-width:440px;font-size:16px;color:var(--ink-soft);font-weight:300}
   .portrait{width:100%;height:100%;min-height:220px;max-height:340px;object-fit:cover;object-position:42% 38%;border-radius:2px;filter:saturate(.85) contrast(.98);-webkit-mask-image:linear-gradient(to right,transparent 0,#000 26%);mask-image:linear-gradient(to right,transparent 0,#000 26%)}
   .hero-meta{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:28px}
@@ -155,9 +157,17 @@
     nav{gap:20px}
   }
   @media (max-width:560px){
-    .hero-grid{grid-template-columns:1fr;gap:20px}
-    .portrait{order:-1;width:104px;height:auto;min-height:0;aspect-ratio:4/5;-webkit-mask-image:none;mask-image:none}
-    .hero h1{font-size:44px}
+    .hero{padding-top:0}
+    .hero-grid{display:block}
+    .hero-intro{position:relative;z-index:1;min-height:min(64vw,330px);display:flex;flex-direction:column;justify-content:center;padding:8px 0}
+    .label .lg{display:none}.label .sm{display:inline}
+    .hero-name{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(25px,7.3vw,40px);line-height:1;letter-spacing:-.01em;margin-top:10px;color:var(--ink)}
+    .hero h1{font-size:clamp(21px,6.2vw,32px);line-height:1.15;margin-top:12px;letter-spacing:0;font-style:italic;color:var(--accent)}
+    .hero h1 br{display:none}
+    .hero h1 em{display:block}
+    .hero h1::after{content:"";display:block;width:36px;height:1px;background:var(--accent);opacity:.8;margin-top:16px}
+    .portrait{position:absolute;top:0;right:0;width:56%;height:min(64vw,330px);min-height:0;max-height:none;object-position:2% 30%;-webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.35) 25%,#000 55%);mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.35) 25%,#000 55%);border-radius:0}
+    .hero-meta{margin-top:22px}
   }
   @media (max-width:520px){
     nav a.hide-s{display:none}
@@ -184,8 +194,11 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="label reveal">Monteur vidéo pour créateurs UGC</p>
+        <div class="hero-intro">
+        <p class="label reveal"><span class="lg">Monteur vidéo pour créateurs UGC</span><span class="sm">Monteur vidéo UGC</span></p>
+        <p class="hero-name reveal">Hyzak Montage</p>
         <h1 class="reveal">Je monte,<br><em>toi tu crées.</em></h1>
+        </div>
         <div class="hero-meta reveal">
           <div><span class="label">Univers</span><b>Beauté · Nourriture · Sport</b></div>
           <div><span class="label">Format</span><b>Vertical 9:16</b></div>
